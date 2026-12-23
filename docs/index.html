@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Konuşma videosu için 9 efekt: Claude promptu</title>
+<meta name="description" content="Bir paket seç, promptu kopyala, Claude Code&#x27;a yapıştır. Efektler senin renklerinle, senin videona gelsin.">
+<meta property="og:title" content="Konuşma videosu için 9 efekt: Claude promptu">
+<meta property="og:description" content="Bir paket seç, promptu kopyala, Claude Code&#x27;a yapıştır. Efektler senin renklerinle, senin videona gelsin.">
+<meta property="og:image" content="https://samasarvii.github.io/claude-video-stilleri/paylas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3d0010">
+<link rel="icon" href="robot.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bordo:#640017;--zeytin:#4b5a17;--altin:#e3b85c;--krem:#fff8ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#3d0010;color:var(--krem);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:url(kadife.jpg) center/cover}
+main,footer{max-width:1120px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+h1,h2,p,ol{margin:0}
+h1{font-size:clamp(38px,11vw,76px);line-height:1;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+[hidden]{display:none!important}
+a{color:var(--altin);text-underline-offset:3px}
+button{font:800 19px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;border:0;border-radius:16px;min-height:60px;padding:16px 22px;text-align:center;text-decoration:none;display:grid;place-content:center}
+:focus-visible{outline:3px solid var(--altin);outline-offset:3px}
+.ust{display:grid;gap:16px;padding-block:22px 40px}
+.giris{display:grid;gap:8px}
+.sahne{aspect-ratio:4/3;position:relative}
+.sahne video,.sahne img{position:absolute;inset:0;margin:auto;height:100%;object-fit:cover;border-radius:16px}
+.sahne .genis{width:100%;height:auto}
+.medyasiz .alan{margin-top:8px}
+.sec{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:#26000aa8;border-radius:16px;padding:6px}
+.sec label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:11px;font-weight:600;cursor:pointer;text-align:center}
+.sec input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sec label:has(:checked){background:var(--krem);color:var(--bordo)}
+.secbas{font-size:22px;margin-bottom:-6px}
+.logolu{gap:10px;background:none;padding:0;border-radius:0}
+.logolu label{padding:12px 4px 10px;gap:7px;border-radius:20px;background:#fff8ec24;border:2px solid #fff8ec80;font-weight:800;font-size:16px;line-height:1.1;transition:transform .16s}
+.logolu img{width:50px;height:50px;border-radius:14px;display:block;pointer-events:none}
+.logolu label:has(:checked){border-color:var(--altin);box-shadow:0 0 0 3px var(--altin)}
+.logolu label:has(:checked)::after{content:'✓';position:absolute;top:-9px;right:-5px;width:28px;height:28px;border-radius:50%;background:var(--zeytin);color:#fff;display:grid;place-items:center;font-size:16px;border:2px solid var(--krem)}
+.logolu label:active{transform:scale(.95)}
+.sec label:has(:focus-visible){outline:3px solid var(--altin)}
+.kopya{display:grid;text-decoration:none;position:relative;background:none;padding:0;margin-inline:auto;width:100%;max-width:470px;border-radius:24px;color:#3d0010;transform-origin:50% 100%;transition:transform .16s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 7px 7px #1d000899)}
+.kopya img{display:block;width:100%;height:auto;grid-area:1/1;pointer-events:none}
+.kopya .yesil,.kopya.oldu .sari{visibility:hidden}.kopya.oldu .yesil{visibility:visible}
+.kopya span{font-weight:800;position:absolute;inset:60.5% 5% 4.5%;display:grid;place-content:center;font-size:clamp(23px,7.4vw,34px);line-height:1.05;letter-spacing:-.025em}
+.flama span{inset:60% 13% 14% 25%;font-size:clamp(17px,5.4vw,25px)}
+.kopya.oldu{color:#fff;animation:zipla .55s ease-out}
+@keyframes zipla{0%{transform:scale(.95)}35%{transform:translateY(-14px) rotate(-1.5deg)}65%{transform:translateY(0) rotate(1deg)}82%{transform:translateY(-4px)}100%{transform:none}}
+.kopya.uzun span{font-size:17px}
+@media(hover:hover){.kopya:hover{transform:translateY(-4px) rotate(-.8deg)}}
+.kopya:active{transform:scale(.95)}
+.alan{position:relative;z-index:1;margin-top:-76px}
+.adim{background:var(--krem);color:#2b0009;border-radius:24px;padding:26px 22px;position:relative}
+.adim ol{padding:0;margin-top:18px;list-style:none;counter-reset:a;display:grid;gap:18px}
+.adim li{counter-increment:a;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.adim li::before{content:counter(a);width:40px;height:40px;border-radius:50%;background:var(--bordo);color:#fff;font-weight:800;display:grid;place-items:center}
+.adim b{display:block}
+.adim a{color:var(--bordo)}
+.adim .claude{position:relative;display:block;max-width:430px;margin:24px auto 0;color:#2b0009;text-decoration:none;border-radius:20px;transition:transform .16s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 6px #3d001055)}
+.claude img{display:block;width:100%;height:auto}
+.claude span{position:absolute;inset:40.1% 32.5% 20.6% 6%;display:grid;place-content:center;font-weight:800;font-size:clamp(21px,6.7vw,32px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+@media(hover:hover){.claude:hover{transform:translateY(-4px) rotate(.8deg)}}
+.claude:active{transform:scale(.95)}
+.metin{padding-block:44px;display:grid;gap:16px}
+pre{margin:0;background:#26000ad9;border-radius:20px;padding:22px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Archivo,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+.ipucu{display:grid;gap:22px;padding-bottom:44px}
+.ipucu h2{font-size:22px;margin-bottom:6px}
+footer{padding-block:24px 40px;border-top:1px solid #ffffff30;display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:860px){
+.medyasiz{grid-template-columns:minmax(0,560px)!important;justify-content:center;text-align:center}
+.ust{grid-template-columns:5fr 6fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:52px;align-items:start;padding-block:56px 76px}
+.giris{grid-row:2}.sec{grid-row:3}.sec{grid-column:1}.secbas{grid-row:3;grid-column:1}.secbas~.sec{margin-top:42px}.ust:has(.secbas) h1{font-size:54px}.alan{grid-row:4;margin-top:0}.sahne{grid-column:2;grid-row:1/6;align-self:center}
+.adim{padding:38px}.adim ol{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.ipucu{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kopya,.kopya.oldu,.adim .claude{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="ust">
+  <div class="giris"><h1>Konuşma videona 9 efekt</h1><p>Bir paket seç, promptu kopyala, Claude Code&#x27;a yapıştır. Efektler senin renklerinle, senin videona gelsin.</p></div>
+  <h2 class="secbas">Önce paketini seç</h2>
+  <div class="sec logolu" role="radiogroup" aria-label="Efekt paketi"><label><input type="radio" name="secim" id="secim-0" value="0" data-metin="üç yazı efekti.
+1. Boya kalemi: en önemli iki kelimemi bir pastel boya kalemi başımın üstüne yazıyor. Harfler dokulu olsun, kalem yazının ucunu takip etsin, bitince kadrajdan çıksın.
+2. Yıldızlı liste: saydığım şeyler el yazısıyla tek tek geliyor, her birinin başında dönerek açılan küçük bir yıldız var. En fazla üç madde.
+3. Geri sayım: görüntü siyah beyaz oluyor, ekranda büyük 3, 2, 1 sayıyor, sonra renk geri geliyor ve tek kelime çıkıyor. Bunu videonun en önemli anında bir kere kullan." data-yazi="Kopyala: Yazı" checked><img src="logo-0.webp" alt="" width="160" height="160">Yazı efektleri</label><label><input type="radio" name="secim" id="secim-1" value="1" data-metin="üç kart efekti.
+1. Kumaş cep: kumaş dokulu bir cep yukarıdan düşüyor, üstünde el yazısıyla konunun adı var, içinden üç fotoğrafım zıplayarak çıkıyor.
+2. Tik listesi: açık renk bir kartta adımlarım yazıyor. Ben söyledikçe kutu işaretleniyor ve satırın üstü çiziliyor.
+3. Boşluk kesici: kartta ses dalgası var, aradaki boşluklar kapanıyor ve alttaki süre sıfıra iniyor. Süre olarak videomdan gerçekten kestiğin saniyeyi yaz, kesmediysen bu efekti kullanma." data-yazi="Kopyala: Kart"><img src="logo-1.webp" alt="" width="160" height="160">Kart efektleri</label><label><input type="radio" name="secim" id="secim-2" value="2" data-metin="üç sahne efekti.
+1. Küçük pencere: videom küçülüp yuvarlak köşeli bir pencereye giriyor, arkada dokulu zeminim görünüyor, üstünde ve altında birer kısa yazı var. Sonra tekrar tam ekran oluyor.
+2. İp haritası: yukarıda ana konunun resmi duruyor, ondan çıkan ipler iki yanımdaki dört küçük fotoğrafa uzanıyor. İpler ve fotoğraflar yüzümün üstünden geçmesin.
+3. Yırtık kağıt: ekranı kağıt kaplıyor, ortadan yırtılıyor, alt parça düşüyor ve ben görünüyorum. Üst parçada konu başlığı kalıyor. Videonun başında kullanma, konu değişirken kullan." data-yazi="Kopyala: Sahne"><img src="logo-2.webp" alt="" width="160" height="160">Sahne efektleri</label></div>
+  <div class="sahne"><video class="" style="aspect-ratio:720/1280" data-i="0" src="yazi.mp4" poster="yazi.jpg" autoplay muted loop playsinline aria-label="Seçtiğin paketteki üç efektin kısa örneği"></video><video class="" style="aspect-ratio:720/1280" data-i="1" hidden src="kart.mp4" poster="kart.jpg" preload=none muted loop playsinline aria-label="Seçtiğin paketteki üç efektin kısa örneği"></video><video class="" style="aspect-ratio:720/1280" data-i="2" hidden src="sahne.mp4" poster="sahne.jpg" preload=none muted loop playsinline aria-label="Seçtiğin paketteki üç efektin kısa örneği"></video></div>
+  <div class="alan"><button class="kopya" id="ana-ust" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Kopyala: Yazı</span></button></div>
+</section>
+<section class="adim"><h2>Kopyaladın, şimdi</h2><ol><li><div><b>Klasörünü hazırla</b>Boş bir klasör aç. Konuştuğun videoyu, birkaç fotoğrafını ve logonu içine koy.</div></li><li><div><b>Promptu yapıştır</b>Claude uygulamasında Code sekmesine geç, o klasörü seç, promptu yapıştır. Claude sorularını sorsun.</div></li><li><div><b>Önce karelere bak</b>Claude her efektten bir kare gösterecek. Beğenmediğini söyle, içine sinince videoyu yapsın.</div></li></ol></section>
+<section class="metin"><h2>Promptun tamamı</h2>
+<pre id="metin">Konuştuğum bir videoya efekt ekle. Video bu klasörde.
+
+Önce şunları tek tek sor, cevaplarımı marka-kiti.md dosyasına yaz:
+1. Renklerim neler? Bilmiyorsam üç palet öner, ben seçeyim.
+2. Fontlarım neler? Biri kalın, biri el yazısı olsun. Bilmiyorsam öner, Türkçe harfleri (ş, ğ, ı, İ) olsun.
+3. Efektlerde görünecek fotoğraflarım ve logom hangi klasörde?
+Klasörümde marka-kiti.md varsa oradan oku, tekrar sorma.
+
+Efektler: <span class="secili">üç yazı efekti.
+1. Boya kalemi: en önemli iki kelimemi bir pastel boya kalemi başımın üstüne yazıyor. Harfler dokulu olsun, kalem yazının ucunu takip etsin, bitince kadrajdan çıksın.
+2. Yıldızlı liste: saydığım şeyler el yazısıyla tek tek geliyor, her birinin başında dönerek açılan küçük bir yıldız var. En fazla üç madde.
+3. Geri sayım: görüntü siyah beyaz oluyor, ekranda büyük 3, 2, 1 sayıyor, sonra renk geri geliyor ve tek kelime çıkıyor. Bunu videonun en önemli anında bir kere kullan.</span>
+
+Kurallar:
+- Videoyu dinle, kelimelerin saniyesini çıkar. Her efekt, ilgili kelimeyi söylediğim anda gelsin.
+- Yazılar benim cümlelerimden çıksın. Söylemediğim bir şeyi ya da sayıyı uydurma.
+- Yüzümü, gözümü ve ağzımı hiçbir şey kapatmasın. Efektler başımın üstündeki boşluğa gelsin.
+- Aynı anda tek efekt olsun. Aralarda sadece ben görüneyim.
+- Kartlarda ve yazılarda kenarlık olmasın. Yuvarlak köşe ve yumuşak gölge yeter.
+- Sesime ve konuşmama dokunma.
+- Klasörümde "efektler" klasörü varsa içindeki HTML dosyalarını başlangıç olarak kullan, renkleri ve yazıları bana göre değiştir. Yoksa efektleri kendin yaz.
+
+Sırayla ilerle:
+1. Hangi efekt hangi saniyede, hangi cümlemde gelecek, bir liste yap ve onayımı al.
+2. Her efektten bir kareyi benim videomun üstünde fotoğraf olarak göster, onayımı bekle.
+3. Onaylayınca HyperFrames ile mp4'e çevir. Node.js 22 ya da FFmpeg yoksa ne kuracağını söyle ve onayımı al.
+4. Biten videodan birkaç kareye kendin bak. Taşan yazı ya da kapanan yüz varsa düzelt, sonra bana ver.
+
+Benimle Türkçe ve sade konuş.</pre>
+<button class="kopya flama" id="ana-alt" type="button"><img class="sari" src="flama.webp" alt="" width="1000" height="560"><img class="yesil" src="flama-sevincli.webp" alt="" width="1000" height="560"><span>Kopyala: Yazı</span></button></section>
+<section class="ipucu"><div><h2>Hazır dosyalarla başla</h2><p><a href="https://samasarvii.github.io/claude-video-stilleri/efektler.zip">9 efektin dosyalarını indir</a>, zip&#x27;i aç, &quot;efektler&quot; klasörünü videonun yanına koy. Claude sıfırdan yazmak yerine bunları senin renklerine çevirir.</p></div><div><h2>Başının üstünde boşluk bırak</h2><p>Efektler oraya geliyor. Videoyu çekerken kadrajın üst üçte biri boş kalsın.</p></div><div><h2>Claude videonu dinlesin</h2><p><a href="https://samasarvii.github.io/claude-video-stilleri/video-to-skill.zip">video-to-skill dosyasını indir</a>, klasörüne koy ve &quot;bu skill&#x27;i yükle&quot; de. Sonra videonu atıp fikir ya da caption iste.</p></div><div><h2>Kurulum isterse</h2><p>Video için HyperFrames, Node.js 22 ve FFmpeg gerekiyor, üçü de ücretsiz. Claude kurmadan önce sana soracak.</p></div></section>
+</main>
+<footer><a href="https://www.instagram.com/tech.ai.stuff/">Instagram: @tech.ai.stuff</a><a href="https://github.com/samasarvii/claude-video-stilleri">GitHub&#x27;da aç</a></footer>
+<div id="durum" role="status" style="position:absolute;left:-9999px"></div>
+<script>
+const YAZI="Promptu kopyala",OLDU="Kopyalandı ✓",TUR="kopya";
+{
+const $=id=>document.getElementById(id), pre=$('metin');
+const dugmeler=[...document.querySelectorAll('.kopya')], medya=[...document.querySelectorAll('.sahne>*')];
+const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const yaz=(b,m)=>b.querySelector('span').textContent=m;
+const sifirla=()=>dugmeler.forEach(b=>{b.classList.remove('oldu','uzun');yaz(b,(document.querySelector('[name=secim]:checked')||{dataset:{}}).dataset.yazi||YAZI)});
+const oynat=m=>{if(m.play&&!sakin){const p=m.play();if(p)p.catch(()=>{})}};
+if(sakin)medya.forEach(m=>{if(m.pause){m.removeAttribute('autoplay');m.pause();m.controls=true}});
+const uygula=r=>{
+  const s=document.querySelector('.secili');if(s)s.textContent=r.dataset.metin;
+  if(medya.length>1)medya.forEach(m=>{m.hidden=m.dataset.i!==r.value;if(m.hidden){if(m.pause)m.pause()}else oynat(m)});
+  sifirla();
+};
+document.querySelectorAll('[name=secim]').forEach(r=>{r.addEventListener('change',()=>uygula(r));if(r.checked&&r.value!=='0')uygula(r)});
+const eski=t=>{ // uygulama ici tarayicilar clipboard'u engelleyebilir
+  const a=document.createElement('textarea');
+  a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.append(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,t.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  a.remove();return ok;
+};
+let zaman;
+const sevin=()=>{
+  clearTimeout(zaman);
+  dugmeler.forEach(b=>{b.classList.add('oldu');yaz(b,OLDU)});
+  $('durum').textContent=OLDU;zaman=setTimeout(sifirla,4000);
+};
+const kopyala=async()=>{
+  const t=pre.textContent;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=eski(t)}
+  if(ok)return sevin();
+  const s=getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);
+  pre.scrollIntoView({block:'start'});
+  dugmeler.forEach(b=>{b.classList.add('uzun');yaz(b,'Metni seçtim, Kopyala\'ya bas')});
+};
+dugmeler.forEach(b=>b.addEventListener('click',TUR==='kopya'?kopyala:sevin));
+}
+</script>
+</body>
+</html>
